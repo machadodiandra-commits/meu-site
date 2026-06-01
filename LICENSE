@@ -1,21 +1,664 @@
-MIT License
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Moda em Foco | Tendências e Códigos Promocionais</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-Copyright (c) 2026 machadodiandra-commits
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9f8;
+            color: #1e1e2a;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+        /* header */
+        .header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid #f0eae3;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background-color: rgba(255,255,255,0.96);
+        }
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #2c2c2c, #a05e3a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #7f6b5e;
+            display: block;
+            letter-spacing: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-weight: 500;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2d2a26;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: #b1624b;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(120deg, #fcf6f0 0%, #f9ede5 100%);
+            padding: 56px 0 48px;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 40px;
+        }
+        .hero-content {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .hero h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #231f1b;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #5c4c3d;
+            margin-top: 16px;
+            font-weight: 400;
+        }
+        .hero .badge {
+            background: #fff0e6;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #b1624b;
+            margin-top: 24px;
+        }
+
+        /* filtros */
+        .filters-section {
+            margin: 24px 0 32px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .filter-btn {
+            background: white;
+            border: 1px solid #e2d9d2;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #3b322c;
+            font-family: 'Inter', sans-serif;
+        }
+        .filter-btn i {
+            margin-right: 8px;
+        }
+        .filter-btn.active {
+            background: #1e1e2a;
+            border-color: #1e1e2a;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .filter-btn:hover:not(.active) {
+            background: #f1ebe6;
+            border-color: #cdbcb0;
+        }
+
+        /* grid produtos */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 40px 0 16px 0;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title i {
+            color: #b1624b;
+            font-size: 1.8rem;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.2s;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f1eae4;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.12);
+            border-color: #e6d9d0;
+        }
+        .product-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            background-color: #f5efe9;
+            display: block;
+            transition: transform 0.4s;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.02);
+        }
+        .product-info {
+            padding: 20px 18px 24px;
+        }
+        .product-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #b1624b;
+            background: #f9efe8;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin-bottom: 12px;
+        }
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: #6f5e50;
+            margin: 8px 0 12px;
+            line-height: 1.4;
+        }
+        .product-price {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #2b2b2e;
+            margin-top: 8px;
+        }
+        .trend-tag {
+            font-size: 0.7rem;
+            background: #eef2f0;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-top: 10px;
+            color: #3f5c4b;
+        }
+
+        /* seção códigos */
+        .codes-section {
+            background: #ffffff;
+            border-radius: 36px;
+            padding: 40px 32px;
+            margin: 40px 0 60px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+            border: 1px solid #efebe7;
+        }
+        .codes-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .codes-header h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+        .codes-header p {
+            color: #6f5e50;
+        }
+        .codes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .code-card {
+            background: #fefaf7;
+            border-radius: 28px;
+            padding: 20px 20px 24px;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid #f3e9e2;
+        }
+        .code-card:hover {
+            background: #fffaf5;
+            border-color: #e2cfc0;
+        }
+        .store-icon {
+            font-size: 2.2rem;
+            color: #b1624b;
+            margin-bottom: 12px;
+        }
+        .code-value {
+            background: #1e1e2a;
+            color: white;
+            font-family: monospace;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            display: inline-block;
+            border-radius: 60px;
+            letter-spacing: 1px;
+            margin: 12px 0;
+        }
+        .discount {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2a6b4e;
+        }
+        .copy-btn {
+            background: none;
+            border: 1.5px solid #cfbfb2;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+        }
+        .copy-btn:hover {
+            background: #1e1e2a;
+            border-color: #1e1e2a;
+            color: white;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e1e2a;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 48px;
+            font-size: 0.85rem;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            font-weight: 500;
+        }
+
+        /* tendências extras */
+        .trends-tips {
+            background: #f6f1ec;
+            border-radius: 28px;
+            padding: 28px 32px;
+            margin: 20px 0 48px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .trends-tips p {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #3b2c23;
+        }
+        .trends-tips i {
+            font-size: 1.5rem;
+            color: #b1624b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0 28px;
+            border-top: 1px solid #e9dfd7;
+            margin-top: 40px;
+            color: #6b5a4b;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero h2 { font-size: 2rem; }
+            .container { padding: 0 20px; }
+            .product-img { height: 260px; }
+            .codes-section { padding: 28px 20px; }
+        }
+        button {
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container nav-bar">
+        <div class="logo">
+            <h1>moda<span>emfoco</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="#produtos"><i class="fas fa-tshirt"></i> Tendências</a>
+            <a href="#codigos"><i class="fas fa-tags"></i> Códigos</a>
+            <a href="#dicas"><i class="fas fa-magic"></i> Dicas</a>
+        </div>
+    </div>
+</div>
+
+<section class="hero">
+    <div class="container hero-content">
+        <h2>Encontre o que está <br>realmente na moda</h2>
+        <p>Looks que bombam nas passarelas e nas ruas. Filtre por estilo e economize com códigos exclusivos.</p>
+        <div class="badge"><i class="fas fa-chart-line"></i> Coleção Verão 2025 • Tendências globais</div>
+    </div>
+</section>
+
+<div class="container" id="produtos">
+    <div class="filters-section" id="filterButtons">
+        <button class="filter-btn active" data-filter="all"><i class="fas fa-grid-2"></i> Todos</button>
+        <button class="filter-btn" data-filter="feminino"><i class="fas fa-female"></i> Feminino</button>
+        <button class="filter-btn" data-filter="masculino"><i class="fas fa-male"></i> Masculino</button>
+        <button class="filter-btn" data-filter="unissex"><i class="fas fa-people-arrows"></i> Unissex</button>
+        <button class="filter-btn" data-filter="acessorio"><i class="fas fa-bag-shopping"></i> Acessórios</button>
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-fire"></i>
+        <span>Peças em alta agora</span>
+    </div>
+    <div id="productsContainer" class="products-grid">
+        <!-- produtos serão injetados via JS -->
+    </div>
+</div>
+
+<div class="container" id="codigos">
+    <div class="codes-section">
+        <div class="codes-header">
+            <h3><i class="fas fa-percent"></i> Códigos de desconto</h3>
+            <p>Economize nas marcas parceiras com cupons atualizados. Copie e use!</p>
+        </div>
+        <div class="codes-grid" id="couponsGrid">
+            <!-- cupons via JS -->
+        </div>
+    </div>
+</div>
+
+<div class="container" id="dicas">
+    <div class="trends-tips">
+        <p><i class="fas fa-palette"></i> <strong>Dica tendência:</strong> Alfaiataria fluida, tons terrosos + acessórios metálicos.</p>
+        <p><i class="fas fa-shoe-prints"></i> <strong>Must-have:</strong> Sapatilhas com tira e bolsas crochet.</p>
+        <p><i class="fas fa-mobile-alt"></i> <strong>Style hack:</strong> Sobreposições com camiseta básica e jaqueta jeans oversized.</p>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Moda em Foco — Curadoria de tendências e códigos promocionais para você brilhar.</p>
+        <p style="margin-top: 8px;"><i class="fas fa-tag"></i> Códigos são ilustrativos, verifique termos nas lojas.</p>
+    </div>
+</footer>
+
+<div id="toastMessage" class="toast-msg">Código copiado!</div>
+
+<script>
+    // ---------- BASE DE PRODUTOS (MODA ATUAL) ----------
+    const produtos = [
+        {
+            id: 1,
+            nome: "Vestido Floral Fluido",
+            descricao: "Silhueta leve, amarração frontal. Favorito do verão 2025.",
+            preco: 189.90,
+            categoria: "feminino",
+            imagem: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&h=520&fit=crop",
+            tendencia: "Estampa botânica",
+            categoriaNome: "Feminino"
+        },
+        {
+            id: 2,
+            nome: "Blusa Transparente Cropped",
+            descricao: "Sobreposição em organza, manga bufante. Tendência Y2K.",
+            preco: 99.90,
+            categoria: "feminino",
+            imagem: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=400&h=520&fit=crop",
+            tendencia: "Camadas leves",
+            categoriaNome: "Feminino"
+        },
+        {
+            id: 3,
+            nome: "Jaqueta Jeans Oversized",
+            descricao: "Lavagem clara, modelagem ampla. Peça coringa.",
+            preco: 249.90,
+            categoria: "masculino",
+            imagem: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=520&fit=crop",
+            tendencia: "Denim relaxado",
+            categoriaNome: "Masculino"
+        },
+        {
+            id: 4,
+            nome: "Calça Cargo Utilitária",
+            descricao: "Bolso laterais, algodão twill. Estilo streetwear.",
+            preco: 179.90,
+            categoria: "masculino",
+            imagem: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&h=520&fit=crop",
+            tendencia: "Utilitário chic",
+            categoriaNome: "Masculino"
+        },
+        {
+            id: 5,
+            nome: "Tênis Chunky Runner",
+            descricao: "Sola elevada, cabedal em mesh. O tênis do momento.",
+            preco: 299.90,
+            categoria: "unissex",
+            imagem: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=520&fit=crop",
+            tendencia: "Sneakers dad style",
+            categoriaNome: "Unissex"
+        },
+        {
+            id: 6,
+            nome: "Bolsa Transparente PVC",
+            descricao: "Alça de corrente, detalhe em couro. Acessório viral.",
+            preco: 89.90,
+            categoria: "acessorio",
+            imagem: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=520&fit=crop",
+            tendencia: "It bag transparente",
+            categoriaNome: "Acessório"
+        }
+    ];
+
+    // ---------- CÓDIGOS PROMOCIONAIS (MOCK) ----------
+    const cupons = [
+        { loja: "LOJA TRENDY", codigo: "MODAFOCO10", desconto: "10% OFF", validade: "válido até 30/06", icone: "fa-store" },
+        { loja: "URBAN STYLE", codigo: "URBAN2025", desconto: "R$20 OFF", validade: "pedidos acima de R$150", icone: "fa-city" },
+        { loja: "ECO MODA", codigo: "VERDEECO", desconto: "15% OFF", validade: "coleção sustentável", icone: "fa-leaf" },
+        { loja: "STREET BOX", codigo: "STREET15", desconto: "15% OFF", validade: "frete grátis", icone: "fa-shoe-prints" }
+    ];
+
+    // Variável de filtro atual
+    let currentFilter = "all";
+
+    // Função para renderizar produtos com base no filtro
+    function renderProducts() {
+        const container = document.getElementById("productsContainer");
+        if (!container) return;
+
+        let filteredProducts = [];
+        if (currentFilter === "all") {
+            filteredProducts = produtos;
+        } else {
+            filteredProducts = produtos.filter(p => p.categoria === currentFilter);
+        }
+
+        if (filteredProducts.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding: 60px 20px; background:#fdf9f5; border-radius: 40px;">
+                                        <i class="fas fa-search" style="font-size: 2rem; color:#b6a089;"></i>
+                                        <p style="margin-top: 12px;">Nenhuma peça encontrada nessa categoria.<br>Explore outros estilos!</p>
+                                    </div>`;
+            return;
+        }
+
+        const productsHTML = filteredProducts.map(prod => `
+            <div class="product-card">
+                <img class="product-img" src="${prod.imagem}" alt="${prod.nome}" loading="lazy" onerror="this.src='https://placehold.co/400x520/f5efe9/998675?text=Moda+em+Foco'">
+                <div class="product-info">
+                    <span class="product-category"><i class="fas ${prod.categoria === 'feminino' ? 'fa-female' : (prod.categoria === 'masculino' ? 'fa-male' : (prod.categoria === 'unissex' ? 'fa-people-arrows' : 'fa-bag-shopping'))}"></i> ${prod.categoriaNome}</span>
+                    <div class="product-title">${prod.nome}</div>
+                    <div class="product-desc">${prod.descricao}</div>
+                    <div class="product-price">R$ ${prod.preco.toFixed(2)}</div>
+                    <div class="trend-tag"><i class="fas fa-chart-simple"></i> ${prod.tendencia}</div>
+                </div>
+            </div>
+        `).join('');
+
+        container.innerHTML = productsHTML;
+    }
+
+    // Renderizar os cupons
+    function renderCoupons() {
+        const couponsContainer = document.getElementById("couponsGrid");
+        if (!couponsContainer) return;
+        
+        const cuponsHTML = cupons.map(c => `
+            <div class="code-card">
+                <div class="store-icon"><i class="fas ${c.icone}"></i></div>
+                <h4 style="font-size: 1.2rem; font-weight: 600;">${c.loja}</h4>
+                <div class="discount">${c.desconto}</div>
+                <div class="code-value" id="code-${c.codigo.replace(/\s/g, '')}">${c.codigo}</div>
+                <div style="font-size:0.75rem; color:#9a846f;">${c.validade}</div>
+                <button class="copy-btn" data-code="${c.codigo}"><i class="far fa-copy"></i> Copiar código</button>
+            </div>
+        `).join('');
+        
+        couponsContainer.innerHTML = cuponsHTML;
+
+        // Adicionar eventos de cópia para cada botão
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const codeToCopy = btn.getAttribute('data-code');
+                if (codeToCopy) {
+                    navigator.clipboard.writeText(codeToCopy).then(() => {
+                        showToast(`"${codeToCopy}" copiado! Use no checkout.`);
+                    }).catch(() => {
+                        // fallback
+                        const textarea = document.createElement('textarea');
+                        textarea.value = codeToCopy;
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        showToast(`"${codeToCopy}" copiado!`);
+                    });
+                }
+            });
+        });
+    }
+
+    // Toast message
+    let toastTimeout;
+    function showToast(message) {
+        const toast = document.getElementById("toastMessage");
+        if (!toast) return;
+        toast.textContent = message || "Código copiado!";
+        toast.style.opacity = "1";
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 2200);
+    }
+
+    // Configurar eventos dos filtros
+    function setupFilters() {
+        const btns = document.querySelectorAll('.filter-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filterValue = btn.getAttribute('data-filter');
+                if (!filterValue) return;
+                currentFilter = filterValue;
+                
+                // atualizar classe active
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // re-renderizar produtos
+                renderProducts();
+                
+                // scroll suave para a grade de produtos
+                const productsSection = document.getElementById("produtos");
+                if(productsSection) {
+                    productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    }
+    
+    // Inicializar tudo
+    function init() {
+        renderProducts();
+        renderCoupons();
+        setupFilters();
+        
+        // suavizar links do header
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if (hash && hash !== '#') {
+                    e.preventDefault();
+                    const targetId = hash.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+        
+        // pequena correção de imagens que falharem (fallback já no onerror)
+    }
+    
+    init();
+</script>
+</body>
+</html>
